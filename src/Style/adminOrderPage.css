@@ -1,0 +1,66 @@
+.admin-orders-page{
+ max-width: 1200px;
+ margin: 0 auto;
+ padding: 20px;
+ overflow-x: hidden;
+}
+.admin-orders-page h2{
+    font-size: 30px;
+    margin-bottom: 20px;
+}
+.filter-container{
+  display: flex;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+.filter-container select{
+    padding: 9px;
+    font-size: 14px;
+}
+.statusFilter{
+  padding: 10px;
+}
+.statusFilter label, .serachStatus label{
+   font-size: 20px;
+   font-weight: 700;
+}
+.serachStatus{
+    margin-left: 45%;
+    padding: 10px;
+}
+.ordres-tabel{
+   width: 100%;
+   border-collapse:collapse ;
+   margin-bottom: 20px;
+}
+.ordres-tabel th, .ordres-tabel td{
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+.ordres-tabel th{
+    background-color: #f2f2f2;
+    text-align: center;
+}
+.ordres-tabel tr:hover{
+    background-color: #f1f1f1;
+}
+.ordres-tabel tr:nth-child{
+    background-color: #f9f9f9;
+}
+tbody button{
+    padding: 10px;
+    background-color: #f68b1e;
+    border-radius: 5px;
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+}
+tbody button:hover{
+    background-color: #975818;
+}
+.error-message{
+  color: red;
+  margin-bottom: 20px;
+}
