@@ -1,7 +1,7 @@
 import axios from "axios";
 
 export default class ApiService {
-  static BASE_URL = "http://localhost:2424";
+  static BASE_URL = `${process.env.REACT_APP_API_URL}`;
 
   static getHeader() {
     const token = localStorage.getItem("token");
@@ -25,6 +25,15 @@ export default class ApiService {
       `${this.BASE_URL}/auth/login`,
       loginDetails
     );
+
+    // Store token and role
+    if (response.data.token) {
+      localStorage.setItem("token", response.data.token);
+    }
+    if (response.data.role) {
+      localStorage.setItem("role", response.data.role);
+    }
+
     return response.data;
   }
 
@@ -144,7 +153,6 @@ export default class ApiService {
     );
     return response.data;
   }
-
   /* ===== Order API ===== */
   static async createOrder(body) {
     // fixed typo

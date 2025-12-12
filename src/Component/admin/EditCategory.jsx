@@ -13,34 +13,41 @@ const EditCategory = () => {
     fetchCategory(categoryId);
   }, [categoryId]);
 
-   const fetchCategory = async () => {
-        try {
-            const response = await ApiService.getAllCategoryById(categoryId);
-            setName(response.category.name);
-
-        } catch (error) {
-            setMessage(error.response?.data?.message || error.message || "Failed to get a category by id")
-            setTimeout(() => {
-                setMessage('');
-            }, 3000)
-        }
+  const fetchCategory = async () => {
+    try {
+      const response = await ApiService.getAllCategoryById(categoryId);
+      setName(response.category.name);
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message ||
+          error.message ||
+          "Failed to get a category by id"
+      );
+      setTimeout(() => {
+        setMessage("");
+      }, 3000);
     }
+  };
 
- const handleSubmit = async (e) => {
-        e.preventDefault();
-        try {
-            const response = await ApiService.updateCategory(categoryId, { name });
-            if (response.status === 200) {
-                setMessage(response.message);
-                setTimeout(() => {
-                    setMessage('');
-                    navigate("/admin/categories")
-                }, 3000)
-            }
-        } catch (error) {
-            setMessage(error.response?.data?.message || error.message || "Failed to save a category")
-        }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await ApiService.updateCategory(categoryId, { name });
+      if (response.status === 200) {
+        alert(response.message);
+        setTimeout(() => {
+          setMessage("");
+          navigate("/admin/categories");
+        }, 3000);
+      }
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message ||
+          error.message ||
+          "Failed to save a category"
+      );
     }
+  };
   return (
     <div className="add-category-page">
       {message && <p className="message">{message}</p>}

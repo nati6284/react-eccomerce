@@ -46,27 +46,11 @@ const Navbar = () => {
         <button type="submit">Search</button>
       </form>
       <div className="navbar-link">
-        <NavLink to="/" >
-          Home
-        </NavLink>
-        <NavLink to="/categories" >
-          Categories
-        </NavLink>
-        {isAuthenticated && (
-          <NavLink to="/profile" >
-            MY Account
-          </NavLink>
-        )}
-        {isAdmin && (
-          <NavLink to="/admin" >
-            Admin
-          </NavLink>
-        )}
-        {!isAuthenticated && (
-          <NavLink to="/login" >
-            Login
-          </NavLink>
-        )}
+        <NavLink to="/">Home</NavLink>
+        <NavLink to="/categories">Categories</NavLink>
+        {isAuthenticated && <NavLink to="/profile">MY Account</NavLink>}
+        {isAdmin && <NavLink to="/admin">Admin</NavLink>}
+        {!isAuthenticated && <NavLink to="/login">Login</NavLink>}
         {isAuthenticated && <NavLink onClick={handleLogout}>LogOut</NavLink>}
         <NavLink to="/cart">Cart</NavLink>
       </div>

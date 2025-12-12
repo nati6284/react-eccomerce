@@ -13,7 +13,7 @@ const AddCategory = () => {
     try {
       const response = await ApiService.createCategory({ name });
       if (response.status === 200) {
-        setMessage(response.message);
+        alert(response.message);
         setTimeout(() => {
           setMessage("");
           navigate("/admin/categories");

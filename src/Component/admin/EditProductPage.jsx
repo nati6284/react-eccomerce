@@ -48,7 +48,7 @@ const EditProductPage = () => {
 
       const response = await ApiService.updateProduct(formData);
       if (response.status === 200) {
-        setMessage(response.message);
+        alert(response.message);
         setTimeout(() => {
           setMessage("");
           navigate("/admin/products");

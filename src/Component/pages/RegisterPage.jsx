@@ -3,36 +3,38 @@ import { useNavigate } from "react-router-dom";
 import ApiService from "../../Service/ApiService";
 import "../../Style/register.css";
 
-
 const RegisterPage = () => {
+  const [formData, setFormData] = useState({
+    email: "",
+    name: "",
+    phoneNumber: "",
+    password: "",
+  });
+  const [message, setMessage] = useState(null);
+  const navigate = useNavigate();
 
-    const [formData, setFormData] = useState({
-        email:'',
-        name:'',
-        phoneNumber:'',
-        password:''
-    });
-    const[message, setMessage] = useState(null);
-    const navigate = useNavigate();
-
-    const handleChange =(e) =>{
-        const {name, value} = e.target;
-        setFormData({...formData, [name]: value});
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData({ ...formData, [name]: value });
+  };
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await ApiService.registerUser(formData);
+      if (response.status === 200) {
+        alert("User Successfully Registerd");
+        setTimeout(() => {
+          navigate("/login");
+        }, 4000);
+      }
+    } catch (error) {
+      setMessage(
+        error.response?.data?.message ||
+          error.message ||
+          "unable to register a user"
+      );
     }
-     const handleSubmit = async(e) =>{
-          e.preventDefault();
-          try {
-            const response= await ApiService.registerUser(formData)
-            if (response.status === 200) {
-                 setMessage("User Successfully Registerd");
-            setTimeout(()=>{
-                navigate("/login")
-            },4000)
-            }
-          } catch (error) {
-           setMessage(error.response?.data?.message || error.message || "unable to register a user")
-          }
-     }
+  };
   return (
     <div className="register-page">
       <h2>Register</h2>
@@ -40,42 +42,47 @@ const RegisterPage = () => {
       <form onSubmit={handleSubmit}>
         <label>Email</label>
         <input
-        type="email"
-        name="email"
-        value={formData.email}
-        onChange={handleChange}
-        required />
+          type="email"
+          name="email"
+          value={formData.email}
+          onChange={handleChange}
+          required
+        />
 
-         <label>Name</label>
+        <label>Name</label>
         <input
-        type="text"
-        name="name"
-        value={formData.name}
-        onChange={handleChange}
-        required />
+          type="text"
+          name="name"
+          value={formData.name}
+          onChange={handleChange}
+          required
+        />
 
-         <label>PhoneNumber</label>
+        <label>PhoneNumber</label>
         <input
-        type="text"
-        name="phoneNumber"
-        value={formData.phoneNumber}
-        onChange={handleChange}
-        required />
+          type="text"
+          name="phoneNumber"
+          value={formData.phoneNumber}
+          onChange={handleChange}
+          required
+        />
 
-         <label>Password</label>
+        <label>Password</label>
         <input
-        type="password"
-        name="password"
-        value={formData.password}
-        onChange={handleChange}
-        required />
+          type="password"
+          name="password"
+          value={formData.password}
+          onChange={handleChange}
+          required
+        />
 
-        <button type="submit" >Register</button>
-        <p className="register-link">Already have an account? <a href="/login">Login</a></p>
+        <button type="submit">Register</button>
+        <p className="register-link">
+          Already have an account? <a href="/login">Login</a>
+        </p>
       </form>
-
     </div>
-  )
-}
+  );
+};
 
-export default RegisterPage
+export default RegisterPage;

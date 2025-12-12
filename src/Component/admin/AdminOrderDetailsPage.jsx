@@ -11,7 +11,6 @@ const OrderStatus = [
   "CANCELLED",
   "RETURNED",
 ];
-
 const AdminOrderDetailsPage = () => {
   const { itemId } = useParams();
   const [orderItems, setOrderItems] = useState([]);
@@ -37,11 +36,11 @@ const AdminOrderDetailsPage = () => {
 
   const handleSubmitStatusChange = async (orderItemId) => {
     try {
-      await ApiService.updateOrdrItemStatus(
+      await ApiService.updateOrderItemStatus(
         orderItemId,
         selectedStatus[orderItemId]
       );
-      setMessage("order item status was successfully updated");
+      alert("order item status was successfully updated");
       setTimeout(() => {
         setMessage("");
       }, 3000);

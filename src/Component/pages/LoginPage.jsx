@@ -22,7 +22,7 @@ const LoginPage = () => {
     try {
       const response = await ApiService.loginUser(formData);
       if (response.status === 200) {
-        setMessage("User Successfully Logged in");
+        alert("User Successfully Logged in");
         localStorage.setItem("token", response.token);
         localStorage.setItem("role", response.role);
         setTimeout(() => {

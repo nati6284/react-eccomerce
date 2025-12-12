@@ -32,7 +32,7 @@ const AddProductPage = () => {
 
       const response = await ApiService.addProduct(formData);
       if (response.status === 200) {
-        setMessage(response.message);
+        alert(response.message);
         setTimeout(() => {
           setMessage("");
           navigate("/admin/products");
